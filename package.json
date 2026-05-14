@@ -1,0 +1,30 @@
+{
+  "name": "putra-galunggung-website",
+  "version": "1.0.0",
+  "description": "Website Material Bangunan UD Putra Galunggung - Semarang",
+  "main": "roster-beton.html",
+  "scripts": {
+    "start": "open roster-beton.html || xdg-open roster-beton.html",
+    "serve": "python -m http.server 8000 || python3 -m http.server 8000"
+  },
+  "keywords": [
+    "material bangunan",
+    "roster beton",
+    "pilar rumah",
+    "lis beton",
+    "terawangan",
+    "semarang",
+    "beton",
+    "konstruksi"
+  ],
+  "author": "Alan Andy Maulana",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/malifmalif87-max/putra-galunggung-.git"
+  },
+  "bugs": {
+    "url": "https://github.com/malifmalif87-max/putra-galunggung-/issues"
+  },
+  "homepage": "https://github.com/malifmalif87-max/putra-galunggung-"
+}

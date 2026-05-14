@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UD Putra Galunggung – Roster Beton & Material Bangunan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ─── TOKENS ─── */
+  :root {
+    --black:   #111110;
+    --ash:     #2a2925;
+    --cement:  #7c7b74;
+    --warm:    #b5a99a;
+    --cream:   #f0ece6;
+    --white:   #fafaf8;
+    --brown:   #8b6f47;
+    --brown-d: #5c4a2d;
+    --gold:    #c9a96e;
+    --shadow:  rgba(17,17,16,.14);
+    --r:       14px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden}
+  img{display:block;width:100%;object-fit:cover}
+  a{text-decoration:none;color:inherit}
+
+  /* ─── UTILS ─── */
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  .tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--brown);color:#fff}
+  .section-label{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--brown);margin-bottom:10px}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.2;color:var(--black)}
+  .section-title span{color:var(--brown)}
+  .section-note{font-size:.92rem;color:var(--cement);margin-top:10px;max-width:760px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:var(--r);font-weight:600;font-size:.9rem;cursor:pointer;border:none;transition:all .25s}
+  .btn-primary{background:var(--brown);color:#fff}
+  .btn-primary:hover{background:var(--brown-d);transform:translateY(-2px);box-shadow:0 8px 24px rgba(139,111,71,.35)}
+  .btn-wa{background:#25d366;color:#fff}
+  .btn-wa:hover{background:#1ebe5d;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+  .btn-outline{background:transparent;color:var(--brown);border:2px solid var(--brown)}
+  .btn-outline:hover{background:var(--brown);color:#fff}
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ─── NAVBAR ─── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;background:rgba(250,250,248,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(181,169,154,.2);transition:padding .3s}
+  nav.scrolled{padding:12px 0}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-icon{width:42px;height:42px;background:var(--brown);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .logo-icon svg{width:24px;height:24px;fill:#fff}
+  .logo-text{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--black);line-height:1.1}
+  .logo-text small{display:block;font-family:'DM Sans',sans-serif;font-size:.65rem;font-weight:500;color:var(--cement);letter-spacing:.1em;text-transform:uppercase}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{font-size:.88rem;font-weight:500;color:var(--ash);transition:color .2s}
+  .nav-links a:hover{color:var(--brown)}
+  .nav-cta{display:flex;gap:10px}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--black);border-radius:2px;transition:all .3s}
+
+  /* ─── HERO ─── */
+  #hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:0;padding-top:80px;background:var(--cream)}
+  .hero-content{display:flex;flex-direction:column;justify-content:center;padding:80px 60px 80px 40px;max-width:640px;margin-left:auto}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(139,111,71,.25);border-radius:999px;padding:6px 16px 6px 6px;font-size:.78rem;font-weight:500;color:var(--brown);margin-bottom:28px;width:fit-content}
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.08;color:var(--black);margin-bottom:20px}
+  .hero-title em{font-style:normal;color:var(--brown)}
+  .hero-sub{font-size:1.05rem;color:var(--cement);line-height:1.7;margin-bottom:36px;max-width:480px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:36px;margin-top:52px;padding-top:36px;border-top:1px solid rgba(124,123,116,.2)}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--black)}
+  .stat-label{font-size:.78rem;color:var(--cement);margin-top:2px}
+  .hero-visual{position:relative;overflow:hidden;background:var(--black)}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;opacity:.85;transform:scale(1.03);animation:heroZoom 12s ease-in-out infinite alternate}
+  @keyframes heroZoom{from{transform:scale(1.03)}to{transform:scale(1.09)}}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,111,71,.3),transparent)}
+  .hero-chip{position:absolute;bottom:36px;left:36px;background:rgba(250,250,248,.95);backdrop-filter:blur(12px);border-radius:14px;padding:16px 20px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+  .hero-chip-title{font-size:.72rem;color:var(--cement);letter-spacing:.08em;text-transform:uppercase}
+  .hero-chip-val{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--black);margin-top:2px}
+
+  /* ─── MARQUEE ─── */
+  .marquee-bar{background:var(--brown);padding:14px 0;overflow:hidden}
+  .marquee-track{display:flex;gap:48px;animation:marquee 22s linear infinite;width:max-content}
+  .marquee-track span{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:14px}
+  .marquee-track span::after{content:"✦";color:rgba(255,255,255,.5)}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ─── PRODUCTS ─── */
+  #produk{padding:100px 0;background:var(--white)}
+  .section-head{margin-bottom:56px}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+  .product-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid rgba(181,169,154,.2);box-shadow:0 4px 20px var(--shadow);transition:transform .3s,box-shadow .3s}
+  .product-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(17,17,16,.16)}
+  .product-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;border:none;background:transparent;padding:24px 0 0;text-align:left;cursor:pointer}
+  .product-toggle strong{display:block;font-size:1.08rem;font-weight:700;color:var(--black)}
+  .product-toggle small{display:block;margin-top:4px;font-size:.82rem;color:var(--cement)}
+  .toggle-icon{width:34px;height:34px;border-radius:50%;background:rgba(139,111,71,.1);color:var(--brown);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;transition:transform .25s,background .25s}
+  .product-card.is-open .toggle-icon{transform:rotate(45deg);background:rgba(139,111,71,.18)}
+  .product-panel{display:none;margin-top:18px}
+  .product-card.is-open .product-panel{display:block}
+  .product-hero{border-radius:16px;overflow:hidden;height:220px;margin-bottom:18px}
+  .product-hero img{height:100%}
+  .variant-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brown);margin:18px 0 12px}
+  .variant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .variant-card{padding:14px 14px 12px;border-radius:16px;border:1px solid rgba(181,169,154,.22);background:#faf8f4}
+  .variant-name{font-size:.9rem;font-weight:700;color:var(--black);margin-bottom:6px}
+  .variant-meta,.variant-price{font-size:.8rem;color:var(--cement);line-height:1.55}
+  .variant-price{margin-top:8px;color:var(--brown);font-weight:700}
+  .card-img{height:230px;overflow:hidden;position:relative}
+  .card-img img{height:100%;transition:transform .6s ease}
+  .product-card:hover .card-img img{transform:scale(1.08)}
+  .card-badge{position:absolute;top:14px;left:14px}
+  .card-body{padding:24px}
+  .card-price{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--brown);margin-bottom:6px}
+  .card-name{font-size:1.1rem;font-weight:600;color:var(--black);margin-bottom:8px}
+  .card-desc{font-size:.85rem;color:var(--cement);line-height:1.65;margin-bottom:16px}
+  .card-features{list-style:none;margin-bottom:20px;display:flex;flex-direction:column;gap:6px}
+  .card-features li{font-size:.8rem;color:var(--ash);display:flex;align-items:center;gap:8px}
+  .card-features li::before{content:"✓";color:var(--brown);font-weight:700;font-size:.9rem}
+  .card-footer{display:flex;gap:10px}
+  .card-footer .btn{flex:1;justify-content:center;font-size:.82rem;padding:11px 16px}
+
+  /* ─── KEUNGGULAN ─── */
+  #keunggulan{padding:100px 0;background:var(--black)}
+  #keunggulan .section-label{color:var(--gold)}
+  #keunggulan .section-title{color:var(--white)}
+  #keunggulan .section-title span{color:var(--gold)}
+  .features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin-top:56px}
+  .feature-card{padding:36px 28px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:all .3s}
+  .feature-card:hover{background:rgba(201,169,110,.1);border-color:rgba(201,169,110,.3);transform:translateY(-4px)}
+  .feature-icon{width:56px;height:56px;border-radius:16px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:24px}
+  .feature-title{font-size:1.05rem;font-weight:600;color:#fff;margin-bottom:10px}
+  .feature-desc{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.7}
+
+  /* ─── GALERI ─── */
+  #galeri{padding:100px 0;background:var(--cream)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(2,220px);gap:16px;margin-top:48px}
+  .gallery-item{border-radius:16px;overflow:hidden;cursor:pointer}
+  .gallery-item img{height:100%;transition:transform .5s}
+  .gallery-item:hover img{transform:scale(1.07)}
+  .gi-1{grid-column:span 5;grid-row:span 2}
+  .gi-2{grid-column:span 4}
+  .gi-3{grid-column:span 3}
+  .gi-4{grid-column:span 4}
+  .gi-5{grid-column:span 3}
+
+  /* ─── TESTIMONI ─── */
+  #testimoni{padding:100px 0;background:var(--white)}
+  .testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:48px}
+  .testi-card{background:#fff;border-radius:20px;padding:32px;border:1px solid rgba(181,169,154,.2);box-shadow:0 4px 20px var(--shadow);position:relative}
+  .testi-quote{font-family:'Playfair Display',serif;font-size:3rem;color:var(--gold);line-height:1;margin-bottom:8px}
+  .testi-text{font-size:.9rem;color:var(--ash);line-height:1.75;margin-bottom:24px}
+  .testi-author{display:flex;align-items:center;gap:14px}
+  .testi-avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--cream);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown)}
+  .testi-name{font-weight:600;font-size:.9rem;color:var(--black)}
+  .testi-loc{font-size:.78rem;color:var(--cement);margin-top:2px}
+  .stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;margin-bottom:12px}
+
+  /* ─── PROFIL ─── */
+  #profil{padding:100px 0;background:var(--black)}
+  .profil-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .profil-img-wrap{position:relative}
+  .profil-img-main{border-radius:24px;overflow:hidden;height:500px}
+  .profil-img-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);border-radius:18px;padding:22px;box-shadow:0 12px 40px rgba(201,169,110,.4);text-align:center}
+  .profil-img-badge .num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--black);display:block}
+  .profil-img-badge .lbl{font-size:.72rem;font-weight:600;color:rgba(0,0,0,.7);letter-spacing:.06em;text-transform:uppercase}
+  #profil .section-label{color:var(--gold)}
+  #profil .section-title{color:#fff}
+  #profil .section-title span{color:var(--gold)}
+  .profil-text{font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.8;margin-top:20px}
+  .owner-card{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 24px;margin-top:32px}
+  .owner-avatar{width:52px;height:52px;border-radius:50%;background:var(--brown);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;font-weight:700;flex-shrink:0}
+  .owner-name{font-weight:600;color:#fff;font-size:.95rem}
+  .owner-role{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:2px}
+
+  /* ─── KONTAK ─── */
+  #kontak{padding:100px 0;background:var(--cream)}
+  .kontak-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .kontak-info{display:flex;flex-direction:column;gap:20px}
+  .kontak-item{display:flex;align-items:flex-start;gap:18px;padding:24px;background:#fff;border-radius:16px;border:1px solid rgba(181,169,154,.2);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+  .kontak-icon{width:48px;height:48px;border-radius:14px;background:var(--brown);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+  .kontak-label{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cement);margin-bottom:4px}
+  .kontak-val{font-size:.95rem;color:var(--black);font-weight:500}
+  .kontak-val a{color:var(--brown)}
+  .map-wrap{border-radius:20px;overflow:hidden;box-shadow:0 12px 40px var(--shadow);height:420px;background:var(--cement);display:flex;align-items:center;justify-content:center;position:relative}
+  .map-placeholder{text-align:center;color:#fff}
+  .map-placeholder p{font-size:.85rem;opacity:.7;margin-top:8px}
+  .map-btn{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap}
+
+  /* ─── CTA STRIP ─── */
+  .cta-strip{background:var(--brown);padding:80px 0;text-align:center}
+  .cta-strip-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;color:#fff;margin-bottom:16px}
+  .cta-strip-sub{font-size:1rem;color:rgba(255,255,255,.75);margin-bottom:36px}
+  .cta-strip-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  /* ─── FOOTER ─── */
+  footer{background:var(--black);padding:60px 0 28px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .footer-brand .logo-text{color:#fff}
+  .footer-brand .logo-text small{color:rgba(255,255,255,.4)}
+  .footer-desc{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.8;margin-top:16px;max-width:280px}
+  .footer-socials{display:flex;gap:12px;margin-top:24px}
+  .social-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:1rem;color:rgba(255,255,255,.6);transition:all .25s}
+  .social-btn:hover{background:var(--gold);color:var(--black)}
+  .footer-col-title{font-weight:600;color:#fff;font-size:.9rem;margin-bottom:20px;letter-spacing:.04em}
+  .footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-links a{font-size:.83rem;color:rgba(255,255,255,.45);transition:color .2s}
+  .footer-links a:hover{color:var(--gold)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;flex-wrap:wrap;gap:12px}
+  .footer-copy{font-size:.8rem;color:rgba(255,255,255,.3)}
+  .footer-copy span{color:var(--gold)}
+
+  /* ─── FLOATING WA ─── */
+  .wa-fab{position:fixed;bottom:30px;right:30px;z-index:200;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(37,211,102,.45);cursor:pointer;animation:waPop .3s cubic-bezier(.34,1.56,.64,1) both;transition:transform .25s}
+  .wa-fab:hover{transform:scale(1.12)}
+  @keyframes waPop{from{transform:scale(0)}to{transform:scale(1)}}
+  .wa-fab svg{width:28px;height:28px;fill:#fff}
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:960px){
+    #hero{grid-template-columns:1fr;min-height:auto}
+    .hero-visual{height:340px;order:-1}
+    .hero-content{padding:48px 32px 60px;max-width:100%}
+    .profil-inner,.kontak-inner{grid-template-columns:1fr;gap:40px}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+    .gi-1,.gi-2,.gi-3,.gi-4,.gi-5{grid-column:span 1;height:200px}
+  }
+  @media(max-width:640px){
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:flex}
+    .hero-stats{gap:20px}
+    .footer-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr}
+    .gi-1,.gi-2,.gi-3,.gi-4,.gi-5{height:180px}
+    .products-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WA -->
+<a class="wa-fab" href="https://wa.me/085100425254?text=Halo,%20saya%20ingin%20memesan%20roster%20beton" target="_blank" title="Chat WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 2C8.28 2 2 8.28 2 16c0 2.44.65 4.73 1.77 6.72L2 30l7.47-1.74A13.93 13.93 0 0016 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm0 25.5a11.43 11.43 0 01-5.86-1.62l-.4-.24-4.43 1.03 1.05-4.32-.27-.44A11.47 11.47 0 014.5 16C4.5 9.6 9.6 4.5 16 4.5S27.5 9.6 27.5 16 22.4 27.5 16 27.5zm6.26-8.56c-.34-.17-2.02-1-2.34-1.11-.31-.11-.54-.17-.77.17-.23.34-.89 1.11-1.09 1.34-.2.23-.4.26-.74.09-.34-.17-1.44-.53-2.74-1.69-1.01-.9-1.69-2.01-1.89-2.35-.2-.34-.02-.52.15-.69l.49-.57c.14-.16.17-.28.26-.45.09-.17.04-.34-.02-.51-.06-.17-.77-1.86-1.05-2.55-.28-.66-.56-.57-.77-.58l-.66-.01c-.23 0-.6.09-.91.42-.31.34-1.19 1.16-1.19 2.83 0 1.67 1.22 3.29 1.39 3.52.17.23 2.38 3.64 5.78 5.1.81.35 1.44.56 1.93.71.81.26 1.55.22 2.14.13.65-.1 2.02-.83 2.31-1.63.28-.8.28-1.49.2-1.63-.09-.14-.31-.23-.65-.4z"/></svg>
+</a>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+      </div>
+      <div class="logo-text">UD Putra Galunggung<small>Material Bangunan Premium</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#produk">Produk</a></li>
+      <li><a href="#keunggulan">Keunggulan</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#testimoni">Testimoni</a></li>
+      <li><a href="#profil">Tentang Kami</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://wa.me/085100425254" target="_blank" class="btn btn-wa" style="padding:10px 20px;font-size:.82rem">
+        📲 WhatsApp
+      </a>
+    </div>
+    <div class="hamburger" onclick="this.classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Terpercaya sejak 2010</div>
+    <h1 class="hero-title">Material Bangunan<br><em>Berkualitas Tinggi</em><br>Harga Terjangkau</h1>
+    <p class="hero-sub">Spesialis roster beton, pilar rumah, lis beton, dan terawangan bangunan. Produk premium, bisa custom desain, pengiriman ke seluruh Indonesia.</p>
+    <div class="hero-ctas">
+      <a href="#produk" class="btn btn-primary">🧱 Lihat Produk</a>
+      <a href="https://wa.me/085100425254?text=Saya%20ingin%20konsultasi%20material%20bangunan" target="_blank" class="btn btn-wa">📲 Konsultasi Gratis</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">2.4K+</div><div class="stat-label">Proyek Selesai</div></div>
+      <div><div class="stat-num">800+</div><div class="stat-label">Pelanggan Puas</div></div>
+      <div><div class="stat-num">15+</div><div class="stat-label">Tahun Pengalaman</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80&fit=crop" alt="Rumah Modern dengan Roster Beton">
+    <div class="hero-overlay"></div>
+    <div class="hero-chip">
+      <div class="hero-chip-title">Produk Terlaris</div>
+      <div class="hero-chip-val">Roster Minimalis</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Roster Beton</span><span>Pilar Rumah</span><span>Lis Beton</span><span>Terawangan Modern</span>
+    <span>Custom Desain</span><span>Pengiriman Cepat</span><span>Kualitas Premium</span><span>Harga Terjangkau</span>
+    <span>Roster Beton</span><span>Pilar Rumah</span><span>Lis Beton</span><span>Terawangan Modern</span>
+    <span>Custom Desain</span><span>Pengiriman Cepat</span><span>Kualitas Premium</span><span>Harga Terjangkau</span>
+  </div>
+</div>
+
+<!-- PRODUK -->
+<section id="produk">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Katalog Produk</div>
+      <h2 class="section-title">Material Bangunan <span>Pilihan Terbaik</span></h2>
+      <p class="section-note">Klik nama produk untuk melihat motif, ukuran, dan harga yang berbeda di setiap varian.</p>
+    </div>
+    <div class="products-grid">
+
+      <!-- 1 -->
+      <div class="product-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&fit=crop" alt="Roster Beton Klasik">
+          <div class="card-badge"><span class="tag">Terlaris</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">Rp 8.500 / pcs</div>
+          <div class="card-name">Roster Beton Klasik</div>
+          <div class="card-desc">Roster beton standar dengan motif lubang persegi, cocok untuk pagar, dinding ventilasi, dan partisi rumah modern.</div>
+          <ul class="card-features">
+            <li>Ukuran 20×20×10 cm</li>
+            <li>Tahan cuaca & kuat tekan tinggi</li>
+            <li>Sirkulasi udara optimal</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://wa.me/085100425254?text=Saya%20ingin%20memesan%20Roster%20Beton%20Klasik" target="_blank" class="btn btn-wa">Pesan Sekarang</a>
+            <a href="#kontak" class="btn btn-outline">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="product-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80&fit=crop" alt="Roster Minimalis">
+          <div class="card-badge"><span class="tag" style="background:var(--brown-d)">Populer</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">Rp 12.000 / pcs</div>
+          <div class="card-name">Roster Minimalis</div>
+          <div class="card-desc">Desain elegan garis horizontal tipis, memberikan kesan arsitektur modern dan kontemporer pada hunian Anda.</div>
+          <ul class="card-features">
+            <li>Finishing halus & presisi tinggi</li>
+            <li>Cocok untuk fasad rumah modern</li>
+            <li>Tersedia berbagai ukuran</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://wa.me/085100425254?text=Saya%20ingin%20memesan%20Roster%20Minimalis" target="_blank" class="btn btn-wa">Pesan Sekarang</a>
+            <a href="#kontak" class="btn btn-outline">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="product-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=600&q=80&fit=crop" alt="Roster Motif Modern">
+        </div>
+        <div class="card-body">
+          <div class="card-price">Rp 18.500 / pcs</div>
+          <div class="card-name">Roster Motif Modern</div>
+          <div class="card-desc">Roster dengan motif geometris unik yang menciptakan permainan cahaya dan bayangan artistik di dinding rumah.</div>
+          <ul class="card-features">
+            <li>Motif geometris eksklusif</li>
+            <li>Efek cahaya & bayangan indah</li>
+            <li>Tersedia 10+ pilihan motif</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://wa.me/085100425254?text=Saya%20ingin%20memesan%20Roster%20Motif%20Modern" target="_blank" class="btn btn-wa">Pesan Sekarang</a>
+            <a href="#kontak" class="btn btn-outline">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="product-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80&fit=crop" alt="Pilar Rumah">
+          <div class="card-badge"><span class="tag" style="background:#8b7355">Premium</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">Rp 175.000 / unit</div>
+          <div class="card-name">Pilar Rumah</div>
+          <div class="card-desc">Pilar beton berkualitas tinggi dengan finishing detail elegan, memberikan kesan megah dan kokoh pada hunian Anda.</div>
+          <ul class="card-features">
+            <li>Diameter 20–40 cm, tinggi custom</li>
+            <li>Beton mutu K-350 sangat kuat</li>
+            <li>Desain klasik & modern tersedia</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://wa.me/085100425254?text=Saya%20ingin%20memesan%20Pilar%20Rumah" target="_blank" class="btn btn-wa">Pesan Sekarang</a>
+            <a href="#kontak" class="btn btn-outline">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="product-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80&fit=crop" alt="Lis Beton">
+        </div>
+        <div class="card-body">
+          <div class="card-price">Rp 22.000 / meter</div>
+          <div class="card-name">Lis Beton</div>
+          <div class="card-desc">Lis beton profil untuk ornamentasi dinding eksterior dan interior, menambah keindahan detail arsitektur bangunan.</div>
+          <ul class="card-features">
+            <li>Profil 5×5 cm hingga 15×10 cm</li>
+            <li>Tahan lama & anti retak</li>
+            <li>Tersedia profil rata & cetak</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://wa.me/085100425254?text=Saya%20ingin%20memesan%20Lis%20Beton" target="_blank" class="btn btn-wa">Pesan Sekarang</a>
+            <a href="#kontak" class="btn btn-outline">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="product-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80&fit=crop" alt="Terawangan Beton">
+          <div class="card-badge"><span class="tag">Baru</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">Rp 15.000 / pcs</div>
+          <div class="card-name">Terawangan Beton</div>
+          <div class="card-desc">Terawangan beton standar untuk dinding partisi dan pagar, memungkinkan sirkulasi udara tetap lancar dengan tampilan bersih.</div>
+          <ul class="card-features">
+            <li>Ukuran 30×30×8 cm standar</li>
+            <li>Pola lubang simetris presisi</li>
+            <li>Ringan namun kuat</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://wa.me/085100425254?text=Saya%20ingin%20memesan%20Terawangan%20Beton" target="_blank" class="btn btn-wa">Pesan Sekarang</a>
+            <a href="#kontak" class="btn btn-outline">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="product-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=600&q=80&fit=crop" alt="Terawangan Motif Modern">
+          <div class="card-badge"><span class="tag" style="background:#c9a96e;color:#111">Eksklusif</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">Rp 25.000 / pcs</div>
+          <div class="card-name">Terawangan Motif Modern</div>
+          <div class="card-desc">Terawangan premium bermotif batik dan geometris modern, menciptakan dinding artistik berkelas untuk hunian mewah.</div>
+          <ul class="card-features">
+            <li>Motif batik & geometris eksklusif</li>
+            <li>Finishing smooth & detail tajam</li>
+            <li>Custom motif sesuai keinginan</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://wa.me/085100425254?text=Saya%20ingin%20memesan%20Terawangan%20Motif%20Modern" target="_blank" class="btn btn-wa">Pesan Sekarang</a>
+            <a href="#kontak" class="btn btn-outline">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="product-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1590393802688-ab3b91d5957b?w=600&q=80&fit=crop" alt="Lis Plang">
+          <div class="card-badge"><span class="tag" style="background:var(--brown-d)">Baru</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">Rp 18.000 / pcs</div>
+          <div class="card-name">Lis Plang</div>
+          <div class="card-desc">Lis plang beton untuk aksen fasad dan detail list bangunan, memberi tampilan rapi, tegas, dan lebih elegan.</div>
+          <ul class="card-features">
+            <li>Cocok untuk finishing luar bangunan</li>
+            <li>Material kuat dan tahan cuaca</li>
+            <li>Bisa custom ukuran dan motif</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://wa.me/085100425254?text=Saya%20ingin%20memesan%20Lis%20Plang" target="_blank" class="btn btn-wa">Pesan Sekarang</a>
+            <a href="#kontak" class="btn btn-outline">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="product-card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1500673922987-e212871fec22?w=600&q=80&fit=crop" alt="Air Mancur">
+          <div class="card-badge"><span class="tag" style="background:#6d9dc5">Baru</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-price">Rp 950.000 / set</div>
+          <div class="card-name">Air Mancur</div>
+          <div class="card-desc">Air mancur hias untuk taman, halaman depan, dan area bangunan agar tampak lebih hidup, sejuk, dan mewah.</div>
+          <ul class="card-features">
+            <li>Desain cocok untuk taman rumah</li>
+            <li>Bisa custom ukuran dan bentuk</li>
+            <li>Memberi suasana lebih estetik</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://wa.me/085100425254?text=Saya%20ingin%20memesan%20Air%20Mancur" target="_blank" class="btn btn-wa">Pesan Sekarang</a>
+            <a href="#kontak" class="btn btn-outline">Tanya Dulu</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Kenapa Pilih Kami</div>
+        <h2 class="section-title">Keunggulan <span>UD Putra Galunggung</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">💰</div>
+        <div class="feature-title">Harga Terjangkau</div>
+        <div class="feature-desc">Langsung dari produsen tanpa perantara. Harga kompetitif dengan kualitas yang tidak pernah kami kompromikan.</div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🏆</div>
+        <div class="feature-title">Kualitas Premium</div>
+        <div class="feature-desc">Beton mutu tinggi dengan campuran terstandar. Setiap produk melewati quality control ketat sebelum dikirim.</div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎨</div>
+        <div class="feature-title">Custom Desain</div>
+        <div class="feature-desc">Bisa membuat desain motif sesuai keinginan Anda. Tim desainer kami siap mewujudkan visi arsitektur impian Anda.</div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🚚</div>
+        <div class="feature-title">Pengiriman Cepat</div>
+        <div class="feature-desc">Armada pengiriman sendiri untuk Jawa Tengah. Ekspedisi terpercaya untuk pengiriman ke seluruh Indonesia.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Portofolio</div>
+      <h2 class="section-title">Galeri <span>Hasil Pemasangan</span></h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item gi-1">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80&fit=crop" alt="Rumah roster modern">
+      </div>
+      <div class="gallery-item gi-2">
+        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=500&q=80&fit=crop" alt="Pagar roster beton">
+      </div>
+      <div class="gallery-item gi-3">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80&fit=crop" alt="Detail roster">
+      </div>
+      <div class="gallery-item gi-4">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=500&q=80&fit=crop" alt="Pilar rumah klasik">
+      </div>
+      <div class="gallery-item gi-5">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&q=80&fit=crop" alt="Terawangan modern">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Ulasan Pelanggan</div>
+      <h2 class="section-title">Apa Kata <span>Pelanggan Kami</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <div class="testi-text">Rosternya buanyak pilihan dan macamnya, harga juga bervariasi. Sangat puas dengan produk dan pelayanannya!</div>
+        <div class="testi-author">
+          <div class="testi-avatar">K</div>
+          <div><div class="testi-name">Kusuma Wardani</div><div class="testi-loc">Local Guide, Google Maps</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★</div>
+        <div class="testi-text">Lumayan lengkap untuk ornamen. Banyak pilihan produk dan berkualitas bagus. Rekomendasi untuk yang cari material bangunan berkualitas.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div><div class="testi-name">moch "MAS" arifin</div><div class="testi-loc">Local Guide, Google Maps</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFIL TOKO -->
+<section id="profil">
+  <div class="container">
+    <div class="profil-inner">
+      <div class="profil-img-wrap reveal">
+        <div class="profil-img-main">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80&fit=crop" alt="Toko UD Putra Galunggung">
+        </div>
+        <div class="profil-img-badge">
+          <span class="num">15+</span>
+          <span class="lbl">Tahun<br>Berpengalaman</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-label">Profil Toko</div>
+        <h2 class="section-title">UD Putra <span>Galunggung</span></h2>
+        <p class="profil-text">UD Putra Galunggung adalah produsen dan distributor material bangunan beton terpercaya yang berdiri sejak tahun 2010. Kami berspesialisasi dalam pembuatan roster beton, pilar rumah, lis beton, dan terawangan bangunan dengan kualitas premium.</p>
+        <p class="profil-text" style="margin-top:16px">Dengan pengalaman lebih dari 15 tahun, kami telah melayani ribuan pelanggan dari berbagai kota di Indonesia. Setiap produk dibuat dengan standar kualitas tinggi menggunakan bahan baku pilihan dan teknologi produksi modern.</p>
+        <div class="owner-card">
+          <div class="owner-avatar">A</div>
+          <div>
+            <div class="owner-name">Alan Andy Maulana</div>
+            <div class="owner-role">Pemilik & Pendiri UD Putra Galunggung</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Hubungi Kami</div>
+      <h2 class="section-title">Lokasi & <span>Kontak Kami</span></h2>
+    </div>
+    <div class="kontak-inner">
+      <div class="kontak-info reveal">
+        <div class="kontak-item">
+          <div class="kontak-icon">📲</div>
+          <div>
+            <div class="kontak-label">WhatsApp</div>
+            <div class="kontak-val"><a href="https://wa.me/085100425254" target="_blank">+62 851-0042-5254</a></div>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="kontak-icon">📸</div>
+          <div>
+            <div class="kontak-label">Instagram</div>
+            <div class="kontak-val"><a href="https://instagram.com/ud.putragalunggung" target="_blank">@ud.putragalunggung</a></div>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="kontak-icon">📍</div>
+          <div>
+            <div class="kontak-label">Alamat Toko</div>
+            <div class="kontak-val">Tlogosari Wetan, Kec. Pedurungan, Kota Semarang, Jawa Tengah 50196</div>
+          </div>
+        </div>
+        <div class="kontak-item">
+          <div class="kontak-icon">🕐</div>
+          <div>
+            <div class="kontak-label">Jam Operasional</div>
+            <div class="kontak-val">Senin–Sabtu: 08.00–17.00 WIB</div>
+          </div>
+        </div>
+        <a href="https://wa.me/085100425254?text=Halo,%20saya%20ingin%20memesan%20material%20bangunan" target="_blank" class="btn btn-wa" style="width:100%;justify-content:center;padding:16px">
+          📲 Chat WhatsApp Sekarang
+        </a>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.8!2d110.45!3d-6.97!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKw NTgnMTIuMCJTIDExMMKwMjcnMDAuMCJF!5e0!3m2!1sid!2sid!4v1"
+          width="100%" height="100%" style="border:0;filter:grayscale(20%)" allowfullscreen="" loading="lazy">
+        </iframe>
+        <a href="https://maps.app.goo.gl/YRWcATc8L2evE7H96" target="_blank" class="btn btn-primary map-btn">📍 Buka Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div class="container">
+    <div class="cta-strip-title">Siap Mewujudkan Rumah Impian Anda?</div>
+    <p class="cta-strip-sub">Konsultasikan kebutuhan material bangunan Anda dengan tim kami sekarang — gratis!</p>
+    <div class="cta-strip-btns">
+      <a href="https://wa.me/085100425254?text=Halo,%20saya%20ingin%20konsultasi%20material%20bangunan" target="_blank" class="btn btn-wa" style="font-size:.95rem;padding:16px 32px">📲 Chat WhatsApp</a>
+      <a href="#produk" class="btn" style="background:#fff;color:var(--brown);font-size:.95rem;padding:16px 32px">🧱 Lihat Katalog</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo footer-brand">
+          <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22" fill="none" stroke="#fff" stroke-width="1.5"/></svg></div>
+          <div class="logo-text">UD Putra Galunggung<small>Material Bangunan Premium</small></div>
+        </div>
+        <p class="footer-desc">Produsen dan distributor UD Putra Galunggung - roster beton, pilar rumah, lis beton, dan terawangan bangunan terpercaya sejak 2010. Kualitas premium, harga terjangkau.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/085100425254" class="social-btn" title="WhatsApp">📲</a>
+          <a href="https://instagram.com/ud.putragalunggung" class="social-btn" title="Instagram">📸</a>
+          <a href="https://facebook.com" class="social-btn" title="Facebook">📘</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Produk Kami</div>
+        <ul class="footer-links">
+          <li><a href="#produk">Roster Beton Klasik</a></li>
+          <li><a href="#produk">Roster Minimalis</a></li>
+          <li><a href="#produk">Roster Motif Modern</a></li>
+          <li><a href="#produk">Pilar Rumah</a></li>
+          <li><a href="#produk">Lis Beton</a></li>
+          <li><a href="#produk">Terawangan Beton</a></li>
+          <li><a href="#produk">Terawangan Motif Modern</a></li>
+          <li><a href="#produk">Lis Plang</a></li>
+          <li><a href="#produk">Air Mancur</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Informasi</div>
+        <ul class="footer-links">
+          <li><a href="#keunggulan">Keunggulan Kami</a></li>
+          <li><a href="#galeri">Galeri Proyek</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+          <li><a href="#profil">Tentang Kami</a></li>
+          <li><a href="#kontak">Hubungi Kami</a></li>
+        </ul>
+        <div style="margin-top:28px">
+          <div class="footer-col-title">Kontak</div>
+          <div style="font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.9">
+            📲 +62 851-0042-5254<br>
+            📸 @ud.putragalunggung<br>
+            📍 Genuk, Semarang
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 <span>UD Putra Galunggung</span>. Semua hak dilindungi.</div>
+      <div class="footer-copy">Dibuat dengan ❤️ untuk hunian <span>impian Anda</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const productVariants = {
+    'Roster Beton Klasik': [
+      { name: 'Kotak Klasik', size: '20×20×10 cm', price: 'Rp 8.500 / pcs' },
+      { name: 'Ventilasi Lebar', size: '30×30×10 cm', price: 'Rp 10.000 / pcs' },
+      { name: 'Geometris Ringkas', size: '20×20×8 cm', price: 'Rp 9.500 / pcs' },
+    ],
+    'Roster Minimalis': [
+      { name: 'Garis Horizontal', size: '20×20×10 cm', price: 'Rp 12.000 / pcs' },
+      { name: 'Garis Vertikal', size: '30×30×10 cm', price: 'Rp 14.000 / pcs' },
+      { name: 'Kotak Tipis', size: '40×40×10 cm', price: 'Rp 16.000 / pcs' },
+    ],
+    'Roster Motif Modern': [
+      { name: 'Geometris Eksklusif', size: '20×20×10 cm', price: 'Rp 18.500 / pcs' },
+      { name: 'Motif Simetris', size: '30×30×10 cm', price: 'Rp 20.000 / pcs' },
+      { name: 'Pola Artistik', size: '40×40×10 cm', price: 'Rp 22.000 / pcs' },
+    ],
+    'Pilar Rumah': [
+      { name: 'Klasik Mewah', size: 'Diameter 20 cm, tinggi 2,5 m', price: 'Rp 175.000 / unit' },
+      { name: 'Modern Simpel', size: 'Diameter 30 cm, tinggi 3 m', price: 'Rp 215.000 / unit' },
+      { name: 'Premium Custom', size: 'Diameter 40 cm, tinggi custom', price: 'Rp 275.000 / unit' },
+    ],
+    'Lis Beton': [
+      { name: 'Lis Rata', size: '5×5 cm', price: 'Rp 22.000 / meter' },
+      { name: 'Lis Cetak', size: '10×10 cm', price: 'Rp 28.000 / meter' },
+      { name: 'Lis Detail', size: '15×10 cm', price: 'Rp 32.000 / meter' },
+    ],
+    'Terawangan Beton': [
+      { name: 'Pola Simetris', size: '30×30×8 cm', price: 'Rp 15.000 / pcs' },
+      { name: 'Pola Kotak', size: '40×40×8 cm', price: 'Rp 17.500 / pcs' },
+      { name: 'Pola Ventilasi', size: '50×50×8 cm', price: 'Rp 19.000 / pcs' },
+    ],
+    'Terawangan Motif Modern': [
+      { name: 'Motif Batik', size: '30×30×8 cm', price: 'Rp 25.000 / pcs' },
+      { name: 'Motif Geometris', size: '40×40×8 cm', price: 'Rp 28.000 / pcs' },
+      { name: 'Motif Custom', size: '50×50×8 cm', price: 'Rp 32.000 / pcs' },
+    ],
+    'Lis Plang': [
+      { name: 'Lis Fasade Tipis', size: '10×10 cm', price: 'Rp 18.000 / pcs' },
+      { name: 'Lis Fasade Tegas', size: '15×12 cm', price: 'Rp 22.000 / pcs' },
+      { name: 'Lis Custom', size: '20×15 cm', price: 'Rp 26.000 / pcs' },
+    ],
+    'Air Mancur': [
+      { name: 'Taman Kecil', size: 'Tinggi 80 cm', price: 'Rp 950.000 / set' },
+      { name: 'Halaman Rumah', size: 'Tinggi 120 cm', price: 'Rp 1.450.000 / set' },
+      { name: 'Custom Premium', size: 'Tinggi custom', price: 'Rp 2.100.000 / set' },
+    ],
+  };
+
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Stagger product cards
+  document.querySelectorAll('.product-card').forEach((card, i) => {
+    card.style.transitionDelay = (i * 0.07) + 's';
+  });
+
+  // Interactive product catalog
+  document.querySelectorAll('.product-card').forEach((card) => {
+    const body = card.querySelector('.card-body');
+    const image = card.querySelector('.card-img');
+    const nameEl = body.querySelector('.card-name');
+    const priceEl = body.querySelector('.card-price');
+    const descEl = body.querySelector('.card-desc');
+    const featuresEl = body.querySelector('.card-features');
+    const footerEl = body.querySelector('.card-footer');
+    const productName = nameEl.textContent.trim();
+    const variants = productVariants[productName] || [];
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'product-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = `<span><strong>${productName}</strong><small>Klik untuk melihat motif & ukuran</small></span><span class="toggle-icon">+</span>`;
+
+    const panel = document.createElement('div');
+    panel.className = 'product-panel';
+    panel.hidden = true;
+
+    const hero = document.createElement('div');
+    hero.className = 'product-hero';
+    hero.appendChild(image);
+
+    const variantWrap = document.createElement('div');
+    variantWrap.className = 'variant-wrap';
+    variantWrap.innerHTML = '<div class="variant-label">Pilihan Motif & Ukuran</div>';
+
+    const variantGrid = document.createElement('div');
+    variantGrid.className = 'variant-grid';
+    variants.forEach((variant) => {
+      const variantCard = document.createElement('div');
+      variantCard.className = 'variant-card';
+      variantCard.innerHTML = `
+        <div class="variant-name">${variant.name}</div>
+        <div class="variant-meta">Ukuran: ${variant.size}</div>
+        <div class="variant-price">${variant.price}</div>
+      `;
+      variantGrid.appendChild(variantCard);
+    });
+
+    panel.appendChild(hero);
+    panel.appendChild(priceEl);
+    panel.appendChild(descEl);
+    panel.appendChild(featuresEl);
+    variantWrap.appendChild(variantGrid);
+    panel.appendChild(variantWrap);
+    panel.appendChild(footerEl);
+
+    body.innerHTML = '';
+    body.appendChild(toggle);
+    body.appendChild(panel);
+
+    toggle.addEventListener('click', () => {
+      const isOpen = card.classList.toggle('is-open');
+      panel.hidden = !isOpen;
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.querySelector('.toggle-icon').textContent = isOpen ? '−' : '+';
+    });
+  });
+</script>
+</body>
+</html>
